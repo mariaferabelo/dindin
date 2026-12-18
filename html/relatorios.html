@@ -6,6 +6,7 @@
     <title>Relatórios - DinDin</title>
     <link rel="stylesheet" href="../css/style.css" />
     <link rel="stylesheet" href="../css/app.css" />
+    <script src="../js/relatorios.js" defer></script>
   </head>
 
   <body class="app">
@@ -40,21 +41,89 @@
       <section class="cards">
         <article class="card">
           <h2>Relatório de Gastos</h2>
-          <p>Relatório com intervalo de data.</p>
-          <button type="button" class="btn btn-outline">Gerar relatório</button>
+          <p>Relatório de despesas por intervalo de datas.</p>
+          <button type="button" class="btn btn-outline" id="btnGastos">
+            Gerar relatório
+          </button>
         </article>
 
         <article class="card">
-          <h2>Relatório por categorias</h2>
-          <p>Relatório de gastos baseado em categorias.</p>
-          <button type="button" class="btn btn-outline">Gerar relatório</button>
+          <h2>Relatório por Categorias</h2>
+          <p>Visualize quanto foi gasto em cada categoria.</p>
+          <button type="button" class="btn btn-outline" id="btnCategorias">
+            Gerar relatório
+          </button>
         </article>
 
         <article class="card">
           <h2>Relatório Personalizado</h2>
-          <p>Relatório de gastos personalizado.</p>
-          <button type="button" class="btn btn-outline">Gerar relatório</button>
+          <p>Escolha os filtros para gerar seu relatório.</p>
+          <button type="button" class="btn btn-outline" id="btnPersonalizado">
+            Gerar relatório
+          </button>
         </article>
+      </section>
+
+      <form id="formFiltros" hidden>
+        <h2 id="tituloFiltros">Filtros do relatório</h2>
+
+        <label for="dataInicio">Data inicial:</label>
+        <input type="date" id="dataInicio" required />
+
+        <label for="dataFim">Data final:</label>
+        <input type="date" id="dataFim" required />
+
+        <div id="filtrosPersonalizados" hidden>
+          <label for="tipoRelatorio">Tipo:</label>
+          <select id="tipoRelatorio">
+            <option value="">Todos</option>
+            <option value="receita">Receitas</option>
+            <option value="despesa">Despesas</option>
+          </select>
+
+          <label for="categoriaRelatorio">Categoria:</label>
+          <select id="categoriaRelatorio">
+            <option value="">Todas</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn">GERAR</button>
+        <button type="button" class="btn" id="btnCancelar">CANCELAR</button>
+
+        <p id="mensagem"></p>
+      </form>
+
+      <section id="resultadoRelatorio" hidden>
+        <div class="page-header">
+          <h2 id="tituloResultado">Resultado</h2>
+          <button type="button" class="btn" id="btnImprimir">
+            IMPRIMIR / SALVAR PDF
+          </button>
+        </div>
+
+        <p id="periodoResultado"></p>
+
+        <div class="cards">
+          <article class="card">
+            <h3>Total de receitas</h3>
+            <p id="totalReceitas">R$ 0,00</p>
+          </article>
+
+          <article class="card">
+            <h3>Total de despesas</h3>
+            <p id="totalDespesas">R$ 0,00</p>
+          </article>
+
+          <article class="card">
+            <h3>Saldo do período</h3>
+            <p id="saldoPeriodo">R$ 0,00</p>
+          </article>
+        </div>
+
+        <table>
+          <thead id="cabecalhoResultado"></thead>
+          <tbody id="corpoResultado"></tbody>
+        </table>
       </section>
     </main>
   </body>

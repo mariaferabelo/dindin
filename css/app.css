@@ -329,4 +329,92 @@ progress::-moz-progress-bar {
     align-items: flex-start;
     gap: 15px;
   }
+
+  #listaTransacoes tr {
+    cursor: pointer;
+  }
+
+  #listaTransacoes tr.selecionado {
+    background-color: #e8e8e8;
+  }
+
+  #listaCategorias tr {
+    cursor: pointer;
+  }
+
+  #listaCategorias tr.selecionado {
+    background-color: #e8e8e8;
+  }
+
+  #listaRendas tr,
+  #listaMetas tr {
+    cursor: pointer;
+  }
+
+  #listaRendas tr.selecionado,
+  #listaMetas tr.selecionado {
+    background-color: #e8e8e8;
+  }
+
+  #formFiltros {
+    margin: 25px 0;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+  }
+
+  #formFiltros label {
+    display: block;
+    margin-top: 12px;
+  }
+
+  #formFiltros input,
+  #formFiltros select {
+    display: block;
+    width: 100%;
+    max-width: 350px;
+    margin: 5px 0 15px;
+  }
+
+  #resultadoRelatorio {
+    margin-top: 30px;
+  }
+
+  #resultadoRelatorio .cards {
+    margin: 20px 0;
+  }
+
+  @media print {
+    .app-topbar,
+    .sidebar,
+    .page-header button,
+    #formFiltros,
+    .cards > article {
+      display: none !important;
+    }
+
+    .app-content {
+      margin: 0;
+      padding: 0;
+    }
+
+    #resultadoRelatorio {
+      display: block !important;
+    }
+
+    #resultadoRelatorio .cards > article {
+      display: block !important;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    th,
+    td {
+      border: 1px solid #ccc;
+      padding: 8px;
+    }
+  }
 }

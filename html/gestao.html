@@ -6,6 +6,7 @@
     <title>Gestão - DinDin</title>
     <link rel="stylesheet" href="../css/style.css" />
     <link rel="stylesheet" href="../css/app.css" />
+    <script src="../js/gestao.js" defer></script>
   </head>
 
   <body class="app">
@@ -35,58 +36,106 @@
     <main class="app-content">
       <div class="page-header">
         <h1>Gestão</h1>
-        <div class="actions">
-          <button type="button" class="btn btn-novo">NOVO</button>
-          <button type="button" class="btn btn-editar">EDITAR</button>
-          <button type="button" class="btn btn-remover">REMOVER</button>
-        </div>
       </div>
 
       <section class="secao">
-        <h2>Rendas</h2>
+        <div class="page-header">
+          <h2>Rendas</h2>
+          <div class="actions">
+            <button type="button" class="btn btn-novo" id="btnNovaRenda">
+              NOVO
+            </button>
+            <button type="button" class="btn btn-editar" id="btnEditarRenda">
+              EDITAR
+            </button>
+            <button type="button" class="btn btn-remover" id="btnRemoverRenda">
+              REMOVER
+            </button>
+          </div>
+        </div>
+
+        <form id="formRenda" hidden>
+          <h3 id="tituloRenda">Nova renda</h3>
+
+          <label for="descricaoRenda">Descrição:</label>
+          <input type="text" id="descricaoRenda" maxlength="80" required />
+
+          <label for="valorRenda">Valor (R$):</label>
+          <input
+            type="number"
+            id="valorRenda"
+            min="0.01"
+            step="0.01"
+            required
+          />
+
+          <button type="submit" class="btn">SALVAR</button>
+          <button type="button" class="btn" id="cancelarRenda">CANCELAR</button>
+          <p id="mensagemRenda"></p>
+        </form>
+
         <table>
-          <tbody>
+          <thead>
             <tr>
-              <td>Renda Fixa</td>
-              <td>R$2000,00</td>
+              <th>Descrição</th>
+              <th>Valor</th>
             </tr>
+          </thead>
+          <tbody id="listaRendas">
             <tr>
-              <td>Renda Extra</td>
-              <td>R$200,00</td>
-            </tr>
-            <tr class="total">
-              <td>Total</td>
-              <td>R$2200,00</td>
+              <td colspan="2">Carregando rendas...</td>
             </tr>
           </tbody>
+          <tfoot>
+            <tr class="total">
+              <td>Total</td>
+              <td id="totalRendas">R$ 0,00</td>
+            </tr>
+          </tfoot>
         </table>
       </section>
 
       <section class="secao">
-        <h2>Metas</h2>
+        <div class="page-header">
+          <h2>Metas</h2>
+          <div class="actions">
+            <button type="button" class="btn btn-editar" id="btnEditarMeta">
+              EDITAR META
+            </button>
+          </div>
+        </div>
+
+        <form id="formMeta" hidden>
+          <h3 id="nomeCategoriaMeta">Editar meta</h3>
+
+          <label for="percentualMeta">Limite de gasto (% da renda):</label>
+          <input
+            type="number"
+            id="percentualMeta"
+            min="0"
+            max="100"
+            step="0.01"
+            required
+          />
+
+          <button type="submit" class="btn">SALVAR</button>
+          <button type="button" class="btn" id="cancelarMeta">CANCELAR</button>
+          <p id="mensagemMeta"></p>
+        </form>
+
+        <p>Renda total: <strong id="rendaBase">R$ 0,00</strong></p>
+
         <table>
           <thead>
             <tr>
-              <th scope="col">Categoria</th>
-              <th scope="col">Limite de gasto</th>
-              <th scope="col">Valor</th>
+              <th>Categoria</th>
+              <th>Limite de gasto</th>
+              <th>Valor</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody id="listaMetas">
             <tr>
-              <td>Alimentação</td>
-              <td>20%</td>
-              <td>R$440,00</td>
-            </tr>
-            <tr>
-              <td>Saúde</td>
-              <td>10%</td>
-              <td>R$220,00</td>
-            </tr>
-            <tr>
-              <td>Educação</td>
-              <td>5%</td>
-              <td>R$110,00</td>
+              <td colspan="3">Carregando metas...</td>
             </tr>
           </tbody>
         </table>

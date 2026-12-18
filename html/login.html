@@ -22,11 +22,11 @@
       <h1 class="title">DinDin</h1>
 
       <div class="logo">
-        <img src="assets/logo.png" alt="Cofrinho de porquinho do DinDin" />
+        <img src="../assets/logo.png" alt="Cofrinho de porquinho do DinDin" />
       </div>
 
       <div class="form-login">
-        <form>
+        <form id="formLogin">
           <fieldset>
             <label for="email">Usuário</label>
             <input
@@ -45,16 +45,16 @@
               id="senha"
               name="senha"
               required
-              minlength="8"
+              minlength="6"
               placeholder="Entre com a sua senha..."
             />
           </fieldset>
-
+          <p id="mensagem"></p>
           <button type="submit" class="btn btn-entrar">ENTRAR</button>
         </form>
       </div>
     </main>
-
     <footer></footer>
+    <script src="../js/login.js" defer></script>
   </body>
 </html>
